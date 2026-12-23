@@ -10,6 +10,7 @@ nothing is written and the problems are listed.
 
 import csv
 import datetime as dt
+import hashlib
 import html
 import json
 import re
@@ -134,15 +135,25 @@ def main():
     print("Spreadsheet: %s" % (folder / "lead-list.csv"))
 
 
+def csv_safe(v):
+    """Stop spreadsheets running a cell as a formula (names like @name, comments starting with =)."""
+    return "'" + v if v.lstrip().startswith(("=", "+", "-", "@")) or v.startswith(("\t", "\r", "\n")) else v
+
+
+def card_id(r):
+    """One id per person: several people can share a post link, so the link alone isn't enough."""
+    return hashlib.sha256("\n".join([r["url"], r["author"], r["text"]]).encode("utf-8")).hexdigest()[:16]
+
+
 def write_csv(path, rows):
     with open(path, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)
         w.writerow(["Name", "Platform", "Post link", "Profile link", "Posted", "Biggest problem",
                     "What they wish they had", "What's stopping them", "Message", "How to send", "Their full post"])
         for r in rows:
-            w.writerow([r["author"], NAMES[r["platform"]], r["url"], r["author_url"], r["posted"],
+            w.writerow([csv_safe(v) for v in (r["author"], NAMES[r["platform"]], r["url"], r["author_url"], r["posted"],
                         " | ".join(r["problem"]), " | ".join(r["wish"]), " | ".join(r["objection"]),
-                        r["message"], r["send_how"], r["text"]])
+                        r["message"], r["send_how"], r["text"])])
 
 
 CSS = """
@@ -212,7 +223,7 @@ def write_html(path, rows, biz, state, today, mode):
                                                           (": &ldquo;" + e(r["on_text"]) + "&rdquo;") if r["on_text"] else "")
         out.append("<article class='card' data-id='%s' data-p='%s'><div class='top'><span class='badge %s'>%s</span>"
                    "<span class='who'>%s</span><span class='when'>%s %s</span></div>%s" % (
-                       e(r["url"]), r["platform"], r["platform"], NAMES[r["platform"]].upper(), who, kind,
+                       card_id(r), r["platform"], r["platform"], NAMES[r["platform"]].upper(), who, kind,
                        ("&middot; " + e(r["posted"])) if r["posted"] else "", ctx))
         for key, label in LABELS:
             if r[key]:
