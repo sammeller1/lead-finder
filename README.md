@@ -9,7 +9,7 @@ Type `/lead-finder` and paste in your website. Claude works out what you sell an
 In the Claude desktop app, click **Code**, then paste this and press Enter:
 
 ```
-Install the lead-finder skill from https://github.com/maverickmaltin/lead-finder
+Install the lead-finder skill from https://github.com/sammeller1/lead-finder
 ```
 
 (Pasting just the link and saying "install this" works too.)
@@ -19,10 +19,10 @@ Install the lead-finder skill from https://github.com/maverickmaltin/lead-finder
 Run this one command (Mac, Linux, or Windows, where Claude Code's terminal is Git Bash). First note whether `~/.claude/skills` already exists.
 
 ```bash
-mkdir -p ~/.claude/skills && cd ~/.claude/skills && curl -fsSL https://github.com/maverickmaltin/lead-finder/archive/refs/heads/main.tar.gz | tar -xz && rm -rf lead-finder && mv lead-finder-main lead-finder && ls lead-finder/SKILL.md
+mkdir -p ~/.claude/skills && cd ~/.claude/skills && curl -fsSL https://github.com/sammeller1/lead-finder/archive/refs/heads/main.tar.gz | tar -xz && rm -rf lead-finder && mv lead-finder-main lead-finder && ls lead-finder/SKILL.md
 ```
 
-(`git clone https://github.com/maverickmaltin/lead-finder ~/.claude/skills/lead-finder` gives the same result if git is installed.) The folder must end up as `~/.claude/skills/lead-finder/SKILL.md`. Then tell them in one line: *Installed. Now type /lead-finder and paste in your website.* If `~/.claude/skills` didn't exist before this install, add: *Type /reload-skills first (or open a new Code chat) so I can see it.*
+(`git clone https://github.com/sammeller1/lead-finder ~/.claude/skills/lead-finder` gives the same result if git is installed.) The folder must end up as `~/.claude/skills/lead-finder/SKILL.md`. Then tell them in one line: *Installed. Now type /lead-finder and paste in your website.* If `~/.claude/skills` didn't exist before this install, add: *Type /reload-skills first (or open a new Code chat) so I can see it.*
 
 ## Use it
 
